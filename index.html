@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible & Connaissance</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7f0e2;
+  color: #382b24;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+header {
+  background: #762d3d;
+  color: #f4d994;
+  text-align: center;
+  padding: 32px 16px;
+  border-bottom: 5px solid #bd984c;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 0;
+}
+h2 { color: #762d3d; }
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 18px;
+}
+.panel {
+  background: #fffdf7;
+  border: 2px solid #bd984c;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.welcome { text-align: center; }
+select, button {
+  font: inherit;
+  border-radius: 7px;
+  padding: 12px;
+}
+select {
+  background: white;
+  border: 1px solid #bd984c;
+}
+button {
+  background: #762d3d;
+  color: white;
+  border: 1px solid #bd984c;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 12px;
+}
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #bd984c;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+legend { font-weight: bold; }
+label {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #d8c6a1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+input { accent-color: #762d3d; }
+.correct {
+  background: #e2f3e5;
+  border-color: #287343;
+}
+.incorrect {
+  background: #fbe5e5;
+  border-color: #a83232;
+}
+#result {
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+  margin-top: 20px;
+}
+footer {
+  background: #762d3d;
+  color: #f4d994;
+  text-align: center;
+  padding: 24px 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BIBLE &amp; CONNAISSANCE</h1>
+  <p id="subtitle"></p>
+</header>
+
+<main>
+  <div style="text-align:right;margin-bottom:16px">
+    <select id="language" aria-label="Language / Langue">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <section class="panel welcome">
+    <div style="font-size:48px">📖</div>
+    <h2 id="welcome"></h2>
+    <p id="mission"></p>
+    <p id="free"></p>
+  </section>
+
+  <section class="panel">
+    <h2 id="lesson"></h2>
+    <p id="instruction"></p>
+    <form id="quiz"></form>
+    <button id="correct"></button>
+    <div id="result" role="status"></div>
+    <button id="reset"></button>
+  </section>
+</main>
+
+<footer>
+  <strong>BETHLÉHEM ÉDITION</strong>
+  <p id="footerText"></p>
+  <small>© 2026 Bible &amp; Connaissance</small>
+</footer>
+
+<script>
+const content = {
+  fr: {
+    subtitle: "Espace numérique de formation biblique",
+    welcome: "Bienvenue à l'école de la Parole",
+    mission: "Apprendre, comprendre, pratiquer et transmettre.",
+    free: "Gratuit • Sans publicité • Sans inscription",
+    lesson: "Apprendre à prier",
+    instruction: "Évaluation des connaissances : choisissez une réponse par question.",
+    correct: "Corriger mes réponses",
+    reset: "Recommencer",
+    missing: "Veuillez répondre à toutes les questions.",
+    score: "Votre résultat : ",
+    success: "Félicitations ! Toutes vos réponses sont correctes.",
+    retry: "Continuez à apprendre et à progresser !",
+    footerText: "La connaissance biblique accessible à tous.",
+    questions: [
+      {
+        q: "Selon Matthieu 6:9, à qui Jésus nous enseigne-t-il à adresser notre prière ?",
+        a: ["Aux anges", "À notre Père céleste", "Aux prophètes"],
+        c: 1
+      },
+      {
+        q: "Selon Philippiens 4:6, que doit-il accompagner nos demandes ?",
+        a: ["Les actions de grâces", "Les inquiétudes", "Les plaintes"],
+        c: 0
+      },
+      {
+        q: "Selon 1 Timothée 2:1, pouvons-nous prier pour les autres ?",
+        a: ["Non", "Seulement pour notre famille", "Oui"],
+        c: 2
+      }
+    ]
+  },
+  en: {
+    subtitle: "Digital Bible learning space",
+    welcome: "Welcome to the school of the Word",
+    mission: "Learn, understand, practise and share.",
+    free: "Free • No ads • No registration",
+    lesson: "Learning to pray",
+    instruction: "Knowledge assessment: choose one answer per question.",
+    correct: "Check my answers",
+    reset: "Try again",
+    missing: "Please answer every question.",
+    score: "Your score: ",
+    success: "Congratulations! All your answers are correct.",
+    retry: "Keep learning and growing!",
+    footerText: "Making biblical knowledge accessible to everyone.",
+    questions: [
+      {
+        q: "According to Matthew 6:9, whom does Jesus teach us to pray to?",
+        a: ["Angels", "Our heavenly Father", "Prophets"],
+        c: 1
+      },
+      {
+        q: "According to Philippians 4:6, what should accompany our requests?",
+        a: ["Thanksgiving", "Worries", "Complaints"],
+        c: 0
+      },
+      {
+        q: "According to 1 Timothy 2:1, can we pray for others?",
+        a: ["No", "Only for our family", "Yes"],
+        c: 2
+      }
+    ]
+  }
+};
+
+let lang = "fr";
+const el = id => document.getElementById(id);
+
+function render() {
+  const t = content[lang];
+  document.documentElement.lang = lang;
+
+  ["subtitle", "welcome", "mission", "free",
+   "lesson", "instruction", "correct",
+   "reset", "footerText"].forEach(id => {
+    el(id).textContent = t[id];
+  });
+
+  el("result").textContent = "";
+  el("correct").disabled = false;
+
+  el("quiz").innerHTML = t.questions.map((q, i) =>
+    `<fieldset>
+      <legend>${i + 1}. ${q.q}</legend>
+      ${q.a.map((a, j) =>
+        `<label id="answer-${i}-${j}">
+          <input type="radio" name="q${i}" value="${j}">
+          ${a}
+        </label>`
+      ).join("")}
+    </fieldset>`
+  ).join("");
+}
+
+function correctQuiz() {
+  const t = content[lang];
+  const answers = t.questions.map((q, i) =>
+    document.querySelector(`input[name="q${i}"]:checked`)
+  );
+
+  if (answers.some(a => !a)) {
+    el("result").textContent = t.missing;
+    return;
+  }
+
+  let score = 0;
+
+  t.questions.forEach((q, i) => {
+    const chosen = Number(answers[i].value);
+
+    el(`answer-${i}-${q.c}`).classList.add("correct");
+
+    if (chosen === q.c) {
+      score++;
+    } else {
+      el(`answer-${i}-${chosen}`).classList.add("incorrect");
+    }
+  });
+
+  el("result").textContent =
+    t.score + score + "/3 — " +
+    (score === 3 ? t.success : t.retry);
+
+  document.querySelectorAll("#quiz input").forEach(input => {
+    input.disabled = true;
+  });
+
+  el("correct").disabled = true;
+}
+
+el("language").addEventListener("change", function() {
+  lang = this.value;
+  render();
+});
+
+el("correct").addEventListener("click", correctQuiz);
+el("reset").addEventListener("click", render);
+
+render();
+</script>
+
+</body>
+</html>
