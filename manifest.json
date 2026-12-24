@@ -1,0 +1,25 @@
+
+{
+  "id": "/",
+  "name": "Bible & Connaissance",
+  "short_name": "Bible & C.",
+  "description": "Apprendre, comprendre, pratiquer et transmettre.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f0e2",
+  "theme_color": "#762d3d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
