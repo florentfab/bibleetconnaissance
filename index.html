@@ -108,7 +108,8 @@ footer {
   <div style="text-align:right;margin-bottom:16px">
     <select id="language" aria-label="Language / Langue">
       <option value="fr">Français</option>
-      <option value="en">English</option>
+      <option value="en">English</option> 
+      <option value="es">Español</option>
     </select>
   </div>
 
@@ -200,7 +201,39 @@ const content = {
         c: 2
       }
     ]
-  }
+  },
+es: {
+  subtitle: "Espacio digital de formación bíblica",
+  welcome: "Bienvenido a la escuela de la Palabra",
+  mission: "Aprender, comprender, practicar y transmitir.",
+  free: "Gratis • Sin publicidad • Sin registro",
+  lesson: "Aprender a orar",
+  instruction: "Evaluación de conocimientos: elige una respuesta por pregunta.",
+  correct: "Corregir mis respuestas",
+  reset: "Intentar de nuevo",
+  missing: "Por favor, responde a todas las preguntas.",
+  score: "Tu resultado: ",
+  success: "¡Felicidades! Todas tus respuestas son correctas.",
+  retry: "¡Sigue aprendiendo y creciendo!",
+  footerText: "Hacer que el conocimiento bíblico sea accesible para todos.",
+  questions: [
+    {
+      q: "Según Mateo 6:9, ¿a quién nos enseña Jesús a dirigir nuestra oración?",
+      a: ["A los ángeles", "A nuestro Padre celestial", "A los profetas"],
+      c: 1
+    },
+    {
+      q: "Según Filipenses 4:6, ¿qué debe acompañar nuestras peticiones?",
+      a: ["Las acciones de gracias", "Las preocupaciones", "Las quejas"],
+      c: 0
+    },
+    {
+      q: "Según 1 Timoteo 2:1, ¿podemos orar por los demás?",
+      a: ["No", "Solo por nuestra familia", "Sí"],
+      c: 2
+    }
+  ]
+}
 };
 
 let lang = "fr";
